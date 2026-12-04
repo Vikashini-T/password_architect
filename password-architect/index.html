@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Architect — Cyber Training</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">⌘</span><div><h1>PASSWORD <b>ARCHITECT</b></h1><p>CYBER DEFENSE TRAINING SIMULATOR</p></div></div>
+      <div class="top-actions"><span class="status-dot"></span><span>SECURE SESSION</span><button id="restartBtn">↻ Restart</button></div>
+    </header>
+
+    <section class="intro">
+      <div><p class="eyebrow">MISSION BRIEFING / <span id="levelLabel">LEVEL 01</span></p><h2>Build the <em>unbreakable</em> key.</h2>
+      <p class="sub">Collect character fragments, satisfy the live security rules, and submit a strong password.</p></div>
+      <div class="level-switch"><button class="level-btn active" data-level="1">01 <small>TRAINING</small></button><button class="level-btn" data-level="2">02 <small>FIREWALL RUN</small></button></div>
+    </section>
+
+    <section class="hud">
+      <div class="stat"><span>LEVEL SCORE</span><strong id="score">0000</strong></div>
+      <div class="stat"><span>ROUND</span><strong id="round">01 / 03</strong></div>
+      <div class="stat"><span>TIME LEFT</span><strong id="timer">∞</strong></div>
+      <div class="stat"><span>SECURITY RATING</span><strong id="rating">UNTESTED</strong></div>
+    </section>
+
+    <section class="game-layout">
+      <div class="arena-wrap">
+        <div class="arena-heading"><span><i></i> LIVE CONSTRUCTION ZONE</span><span id="arenaHint">MOVE: WASD / ARROW KEYS</span></div>
+        <canvas id="game" width="900" height="500" aria-label="Password Architect game arena"></canvas>
+        <div class="arena-footer"><span>PLAYER: <b>ARCHITECT-01</b></span><span>COLLECT FRAGMENTS TO BUILD YOUR PASSWORD</span><span id="blockerLabel">BLOCKERS: OFF</span></div>
+      </div>
+      <aside class="sidebar">
+        <div class="panel password-panel"><div class="panel-title"><span>01 / PASSWORD CONSOLE</span><span class="live">● LIVE</span></div>
+          <div class="password-box"><span id="passwordText">_ _ _ _ _ _ _ _</span><small id="charCount">0 / 8</small></div>
+          <div class="console-actions"><button id="undoBtn">⌫ Undo</button><button id="clearBtn">Clear</button><button id="submitBtn" class="submit">Verify ↗</button></div>
+          <p id="feedback" class="feedback">Collect fragments, then verify your password.</p>
+        </div>
+        <div class="panel rules-panel"><div class="panel-title"><span>02 / ACTIVE SECURITY RULES</span><span class="rule-count" id="ruleCount">04 RULES</span></div><ul id="rules"></ul></div>
+        <div class="panel legend"><div class="panel-title">03 / FRAGMENT TYPES</div><div class="legend-grid"><span><i class="swatch lower"></i>Lowercase</span><span><i class="swatch upper"></i>Uppercase</span><span><i class="swatch number"></i>Number</span><span><i class="swatch symbol"></i>Symbol</span></div></div>
+      </aside>
+    </section>
+    <footer><span>© 2026 PASSWORD ARCHITECT</span><span>SECURITY IS BUILT ONE CHARACTER AT A TIME.</span><span id="controlHint">WASD / ARROWS · ENTER TO VERIFY</span></footer>
+  </main>
+  <div id="modal" class="modal hidden"><div class="modal-card"><div class="modal-mark" id="modalMark">✓</div><p class="eyebrow" id="modalEyebrow">MISSION COMPLETE</p><h2 id="modalTitle">Strong key created.</h2><p id="modalText">Your password passed all active security checks.</p><button id="modalButton">Continue ↗</button></div></div>
+  <script src="game.js"></script>
+</body>
+</html>
